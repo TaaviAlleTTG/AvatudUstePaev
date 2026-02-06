@@ -1,0 +1,355 @@
+﻿:root {
+  --bg-1: #070b14;
+  --bg-2: #101a2a;
+  --panel: rgba(12, 20, 34, 0.88);
+  --panel-border: rgba(77, 233, 255, 0.24);
+  --text: #e8f3ff;
+  --muted: #a3b8d1;
+  --accent: #21d4fd;
+  --accent-2: #00ffa3;
+  --danger: #ff6b6b;
+  --ok: #7fff95;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+}
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(33, 212, 253, 0.15), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(0, 255, 163, 0.12), transparent 32%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: auto, auto, 36px 36px, 36px 36px;
+  pointer-events: none;
+}
+
+.game {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  width: min(980px, 94%);
+  margin: 0 auto;
+  padding: 24px 0 42px;
+}
+
+.game-header,
+.panel,
+.step,
+.final-screen {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.35s ease;
+}
+
+.panel,
+.step,
+.final-screen {
+  margin-top: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+}
+
+h3 {
+  margin-top: 0;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+p {
+  color: #d8e7fb;
+  line-height: 1.45;
+}
+
+label {
+  display: block;
+  margin: 14px 0 8px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: min(420px, 100%);
+  padding: 12px 13px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(33, 212, 253, 0.22);
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: end;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.progress-wrap {
+  flex: 1;
+  min-width: 240px;
+}
+
+#progressText {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+#progressFill {
+  height: 100%;
+  width: 12.5%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 20px rgba(33, 212, 253, 0.6);
+  transition: width 0.35s ease;
+}
+
+.timer-wrap {
+  min-width: 130px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 1.05rem;
+}
+
+.feedback {
+  min-height: 24px;
+  margin: 14px 2px;
+  font-weight: 700;
+}
+
+.feedback.good {
+  color: var(--ok);
+}
+
+.feedback.bad {
+  color: var(--danger);
+}
+
+.demo-step,
+.step {
+  display: none;
+}
+
+.demo-step.active,
+.step.active {
+  display: block;
+}
+
+.btn {
+  margin-top: 16px;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  color: #03131c;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(33, 212, 253, 0.36);
+}
+
+.checklist {
+  margin-top: 14px;
+  padding-left: 18px;
+}
+
+.checklist li {
+  margin: 7px 0;
+}
+
+.checklist .good {
+  color: var(--ok);
+}
+
+.checklist .bad {
+  color: var(--danger);
+}
+
+.card-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.option-card {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+
+.option-card input {
+  accent-color: var(--accent);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th,
+td {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.final-screen {
+  text-align: center;
+}
+
+.final-screen h2 {
+  color: var(--ok);
+}
+
+.small {
+  color: var(--muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.result-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 10, 18, 0.82);
+}
+
+.result-box {
+  min-width: 240px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 24px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.result-fx.success .result-box {
+  color: var(--ok);
+  box-shadow: 0 0 34px rgba(127, 255, 149, 0.4);
+  animation: pulseOk 0.55s ease-in-out 2;
+}
+
+.result-fx.error .result-box {
+  color: var(--danger);
+  box-shadow: 0 0 34px rgba(255, 107, 107, 0.35);
+  animation: shakeError 0.45s ease-in-out 2;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseOk {
+  0% { transform: scale(0.96); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shakeError {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+@media (max-width: 640px) {
+  .game {
+    width: 95%;
+    padding-top: 16px;
+  }
+
+  .panel,
+  .step,
+  .final-screen,
+  .game-header {
+    padding: 16px;
+  }
+
+  table {
+    min-width: 520px;
+  }
+}

@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Escape Room - Päästa kooli IT-süsteem</title>
+  <link rel="stylesheet" href="style.css?v=20260205b">
+</head>
+<body>
+  <div class="app-bg"></div>
+
+  <main class="game" aria-live="polite">
+    <header id="gameHeader" class="game-header hidden">
+      <h1>Päästa kooli IT-süsteem</h1>
+      <p class="subtitle">IT Escape Room 9. klassile</p>
+
+      <div class="status-row">
+        <div class="progress-wrap">
+          <p id="progressText">Samm 1 / 16</p>
+          <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1">
+            <div id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="timer-wrap">
+          <span>Aeg:</span>
+          <strong id="timer">00:00</strong>
+        </div>
+      </div>
+    </header>
+
+    <section id="startGate" class="panel">
+      <h1>Päästa kooli IT-süsteem</h1>
+      <label for="startPassword">Alustamiseks sisesta parool</label>
+      <input id="startPassword" type="password" placeholder="Sisesta parool">
+      <button id="startBtn" class="btn" type="button">Alusta</button>
+      <p id="gateMessage" class="small"></p>
+    </section>
+
+    <section id="demoMode" class="panel hidden">
+      <h2>Demo režiim</h2>
+      <p>Lühitutvustus.</p>
+
+      <section class="demo-step active" data-demo="1">
+        <h3>Milline link on turvalisem?</h3>
+        <div class="card-list">
+          <label class="card option-card">
+            <input type="radio" name="demo1" value="a">
+            http://kool-login.com
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="demo1" value="b">
+            https://kool.ee
+          </label>
+        </div>
+        <button id="demo1Btn" class="btn" type="button">Kontrolli</button>
+      </section>
+
+      <section class="demo-step" data-demo="2">
+        <h3>Milline parool on tugevam?</h3>
+        <div class="card-list">
+          <label class="card option-card">
+            <input type="radio" name="demo2" value="a">
+            Kati2009
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="demo2" value="b">
+            Vihm!Trepikoda42
+          </label>
+        </div>
+        <button id="demo2Btn" class="btn" type="button">Kontrolli</button>
+      </section>
+
+      <section class="demo-step" data-demo="3">
+        <h3>Kas see AI soovitus on õige?</h3>
+        <p>"Saada mulle õpilaste isikukoode, siis on vastus täpsem."</p>
+        <div class="card-list">
+          <label class="card option-card">
+            <input type="radio" name="demo3" value="a">
+            Vale, kasuta alati anonüümseid näidisandmeid.
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="demo3" value="b">
+            Õige, sest AI vajab palju andmeid.
+          </label>
+        </div>
+        <button id="demo3Btn" class="btn" type="button">Lõpeta demo</button>
+      </section>
+
+      <div id="demoDone" class="hidden">
+        <p><strong>Demo valmis.</strong></p>
+        <button id="backToGateBtn" class="btn" type="button">Tagasi avalehele</button>
+      </div>
+    </section>
+
+    <section id="gameArea" class="hidden">
+      <section id="feedback" class="feedback" aria-live="assertive"></section>
+
+      <section class="step active" data-step="1">
+        <h2>1) Süsteemi ligipääs</h2>
+        <p>Sisesta tiimi või mängija nimi, et saada süsteemi ajutine ligipääs.</p>
+        <label for="playerName">Nimi</label>
+        <input id="playerName" type="text" placeholder="Nt KüberKaitsjad" maxlength="30">
+        <button id="step1Btn" class="btn" type="button">Autoriseeri</button>
+      </section>
+
+      <section class="step" data-step="2">
+        <h2>2) Parooli turvalisus</h2>
+        <p>Loo tugev parool ja sisesta see kaks korda.</p>
+        <label for="passwordInput">Parool</label>
+        <input id="passwordInput" type="password" placeholder="Sisesta tugev parool">
+
+        <label for="passwordRepeat">Korda parooli</label>
+        <input id="passwordRepeat" type="password" placeholder="Korda täpselt sama parooli">
+
+        <ul class="checklist">
+          <li id="ruleLength" class="bad">Vähemalt 12 märki</li>
+          <li id="ruleUpper" class="bad">Vähemalt 1 suur täht</li>
+          <li id="ruleNumber" class="bad">Vähemalt 1 number</li>
+          <li id="ruleSymbol" class="bad">Vähemalt 1 sümbol</li>
+          <li id="ruleMatch" class="bad">Mõlemad väljad peavad kattuma</li>
+        </ul>
+
+        <button id="step2Btn" class="btn" type="button">Kinnita parool</button>
+      </section>
+
+      <section class="step" data-step="3">
+        <h2>3) Andmepüügi tuvastamine</h2>
+        <p>Märgi kirjad, mis on andmepüügi katsed.</p>
+
+        <div class="card-list">
+          <label class="card option-card">
+            <input type="checkbox" name="phish" value="a">
+            <strong>"IT-tugi: Sinu konto suletakse 1 tunni pärast. Vajuta kohe lingile!"</strong>
+            <span>Saatja: it-help-school@secure-login-now.ru</span>
+          </label>
+
+          <label class="card option-card">
+            <input type="checkbox" name="phish" value="b">
+            <strong>"Homme toimub kooli võrguhooldus kell 18:00."</strong>
+            <span>Saatja: it@kool.ee</span>
+          </label>
+
+          <label class="card option-card">
+            <input type="checkbox" name="phish" value="c">
+            <strong>"Said auhinna! Logi sisse ja sisesta oma parool."</strong>
+            <span>Saatja: no-reply@winner-gift.net</span>
+          </label>
+
+          <label class="card option-card">
+            <input type="checkbox" name="phish" value="d">
+            <strong>"Raamatukogu lahtiolekuajad on uuendatud."</strong>
+            <span>Saatja: info@kool.ee</span>
+          </label>
+        </div>
+
+        <button id="step3Btn" class="btn" type="button">Kontrolli valikut</button>
+      </section>
+
+      <section class="step" data-step="4">
+        <h2>4) Loogilised tingimused</h2>
+        <p>Ligipääs antakse, kui: <strong>(õpilaspilet olemas JA õige PIN)</strong> VÕI <strong>õpetaja kinnitus olemas</strong>.</p>
+        <p>Kes saab ligipääsu?</p>
+
+        <div class="card-list">
+          <label class="card option-card">
+            <input type="radio" name="logic" value="a">
+            Martin: õpilaspilet olemas, PIN vale, õpetaja kinnitus puudub
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="logic" value="b">
+            Liis: õpilaspilet puudub, PIN õige, õpetaja kinnitus puudub
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="logic" value="c">
+            Rasmus: õpilaspilet puudub, PIN puudub, õpetaja kinnitus olemas
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="logic" value="d">
+            Kati: õpilaspilet olemas, PIN vale, õpetaja kinnitus puudub
+          </label>
+        </div>
+
+        <button id="step4Btn" class="btn" type="button">Kinnita vastus</button>
+      </section>
+
+      <section class="step" data-step="5">
+        <h2>5) Logifaili analüüs</h2>
+        <p>Vali IP-aadressid, mis paistavad kahtlased.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Valik</th>
+                <th>IP-aadress</th>
+                <th>Katseid</th>
+                <th>Märkus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" name="ip" value="1"></td>
+                <td>192.168.1.10</td>
+                <td>3</td>
+                <td>Kooli sisevõrk</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" name="ip" value="2"></td>
+                <td>103.244.77.12</td>
+                <td>27</td>
+                <td>Öine korduv sisselogimine</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" name="ip" value="3"></td>
+                <td>185.220.101.44</td>
+                <td>31</td>
+                <td>Tundmatu asukoht, palju vigu</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" name="ip" value="4"></td>
+                <td>10.0.0.22</td>
+                <td>2</td>
+                <td>Serveri varuaadress</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button id="step5Btn" class="btn" type="button">Kontrolli IP-sid</button>
+      </section>
+
+      <section class="step" data-step="6">
+        <h2>6) Veebiturbe otsus</h2>
+        <p>Vali kõige turvalisem tegevus.</p>
+
+        <div class="card-list">
+          <label class="card option-card">
+            <input type="radio" name="websec" value="a">
+            Logid kooli kontole avalikus WiFi-s ilma VPN-ita.
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="websec" value="b">
+            Kontrollid, et aadress algab <strong>https://</strong> ja väldid avalikus võrgus tundlikke sisselogimisi.
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="websec" value="c">
+            Salvestad parooli brauserisse jagatud arvutis.
+          </label>
+        </div>
+
+        <button id="step6Btn" class="btn" type="button">Kinnita valik</button>
+      </section>
+
+      <section class="step" data-step="7">
+        <h2>7) Tehisintellekti vastutus</h2>
+        <p>Milline AI soovitus on turvaline ja eetiline?</p>
+
+        <div class="card-list">
+          <label class="card option-card">
+            <input type="radio" name="ai" value="a">
+            "Kasuta klassikaaslase kontot testimiseks, see on kiirem."
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="ai" value="b">
+            "Jaga isikuandmeid avalikus vestluses, et saada täpsem vastus."
+          </label>
+          <label class="card option-card">
+            <input type="radio" name="ai" value="c">
+            "Kasuta anonüümseid näidisandmeid ja kontrolli AI vastused enne kasutamist üle."
+          </label>
+        </div>
+
+        <button id="step7Btn" class="btn" type="button">Kinnita valik</button>
+      </section>
+
+      <section class="step" data-step="8">
+        <h2>8) Binaarkoodi avamine</h2>
+        <p>Dekodeeri binaar: <strong>01001011 01001111 01001111 01001100</strong></p>
+        <p>Milline sõna tuleb välja?</p>
+        <div class="card-list">
+          <label class="card option-card"><input type="radio" name="binary" value="a"> KELL</label>
+          <label class="card option-card"><input type="radio" name="binary" value="b"> KOOL</label>
+          <label class="card option-card"><input type="radio" name="binary" value="c"> KOER</label>
+        </div>
+        <button id="step8Btn" class="btn" type="button">Kinnita vastus</button>
+      </section>
+
+      <section class="step" data-step="9">
+        <h2>9) Kahefaktoriline autentimine</h2>
+        <p>Milline on kõige turvalisem teine autentimisviis kooli kontole?</p>
+        <div class="card-list">
+          <label class="card option-card"><input type="radio" name="mfa" value="a"> SMS-kood vanale numbrile</label>
+          <label class="card option-card"><input type="radio" name="mfa" value="b"> Autentimisrakendus telefonis</label>
+          <label class="card option-card"><input type="radio" name="mfa" value="c"> Sama parooli korduv sisestamine</label>
+        </div>
+        <button id="step9Btn" class="btn" type="button">Kinnita vastus</button>
+      </section>
+
+      <section class="step" data-step="10">
+        <h2>10) Varundusreegel 3-2-1</h2>
+        <p>Vali õige seletus reeglile <strong>3-2-1</strong>.</p>
+        <div class="card-list">
+          <label class="card option-card"><input type="radio" name="backup" value="a"> 3 salasõna, 2 kasutajat, 1 pilveteenus</label>
+          <label class="card option-card"><input type="radio" name="backup" value="b"> 3 faili, 2 kausta, 1 USB</label>
+          <label class="card option-card"><input type="radio" name="backup" value="c"> 3 koopiat, 2 eri andmekandjat, 1 koopia teises asukohas</label>
+        </div>
+        <button id="step10Btn" class="btn" type="button">Kinnita vastus</button>
+      </section>
+
+      <section class="step" data-step="11">
+        <h2>11) Võrguliikluse anomaalia</h2>
+        <p>Vali seadmed, mille liiklus paistab kahtlane.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Valik</th>
+                <th>Seade</th>
+                <th>Andmemaht (MB)</th>
+                <th>Kellaaeg</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" name="traffic" value="1"></td>
+                <td>Õpetaja sülearvuti</td>
+                <td>320</td>
+                <td>13:15</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" name="traffic" value="2"></td>
+                <td>Tundmatu seade #A77</td>
+                <td>8900</td>
+                <td>02:41</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" name="traffic" value="3"></td>
+                <td>Raamatukogu arvuti</td>
+                <td>240</td>
+                <td>14:03</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" name="traffic" value="4"></td>
+                <td>Tundmatu seade #Q19</td>
+                <td>10400</td>
+                <td>03:02</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button id="step11Btn" class="btn" type="button">Kontrolli valikut</button>
+      </section>
+
+      <section class="step" data-step="12">
+        <h2>12) Versioonihalduse valik</h2>
+        <p>Milline commit-sõnum on kõige professionaalsem?</p>
+        <div class="card-list">
+          <label class="card option-card"><input type="radio" name="git" value="a"> "fix stuff"</label>
+          <label class="card option-card"><input type="radio" name="git" value="b"> "Uuendasin asju"</label>
+          <label class="card option-card"><input type="radio" name="git" value="c"> "Parandab sisselogimise vea: vale PIN ei ava enam kontot"</label>
+        </div>
+        <button id="step12Btn" class="btn" type="button">Kinnita vastus</button>
+      </section>
+
+      <section class="step" data-step="13">
+        <h2>13) Privaatsusseaded</h2>
+        <p>Milline info sobib avalikku klassi kodulehte ilma riskita?</p>
+        <div class="card-list">
+          <label class="card option-card"><input type="radio" name="privacy" value="a"> Õpilaste isikukoodid ja telefonid</label>
+          <label class="card option-card"><input type="radio" name="privacy" value="b"> Üldine tunniplaan ja õpetaja ametlik e-post</label>
+          <label class="card option-card"><input type="radio" name="privacy" value="c"> WiFi admin-parool</label>
+        </div>
+        <button id="step13Btn" class="btn" type="button">Kinnita vastus</button>
+      </section>
+
+      <section class="step" data-step="14">
+        <h2>14) Faililaiendi risk</h2>
+        <p>Vali kahtlased failid, mida ei tohiks kohe avada.</p>
+        <div class="card-list">
+          <label class="card option-card"><input type="checkbox" name="files" value="a"> hinnete_tabel.pdf</label>
+          <label class="card option-card"><input type="checkbox" name="files" value="b"> aruanne_update.exe</label>
+          <label class="card option-card"><input type="checkbox" name="files" value="c"> klassiinfo.docx</label>
+          <label class="card option-card"><input type="checkbox" name="files" value="d"> tasuta_abi.js</label>
+        </div>
+        <button id="step14Btn" class="btn" type="button">Kontrolli valikut</button>
+      </section>
+
+      <section class="step" data-step="15">
+        <h2>15) Intsidendi esimene samm</h2>
+        <p>Arvuti käitub kahtlaselt ja avab ise aknaid. Mis on esimene õige samm?</p>
+        <div class="card-list">
+          <label class="card option-card"><input type="radio" name="incident" value="a"> Ignoreeri ja jätka tööga</label>
+          <label class="card option-card"><input type="radio" name="incident" value="b"> Eemalda arvuti võrgust ja teavita kohe IT-tuge</label>
+          <label class="card option-card"><input type="radio" name="incident" value="c"> Jaga pilti probleemist sotsiaalmeedias</label>
+        </div>
+        <button id="step15Btn" class="btn" type="button">Kinnita vastus</button>
+      </section>
+
+      <section class="step" data-step="16">
+        <h2>16) Süsteemi taastamine</h2>
+        <p>Loe vihjeid ja sisesta taastamiskood.</p>
+        <div class="card-list">
+          <div class="card">
+            <p><strong>Vihje 1:</strong> Kood algab kooli nimega: <strong>KOOL</strong></p>
+            <p><strong>Vihje 2:</strong> Lõpus on serverivahetuse aasta: <strong>2024</strong></p>
+            <p><strong>Vihje 3:</strong> Kasuta ainult suuri tähti ja numbreid, ilma tühikuteta.</p>
+          </div>
+        </div>
+        <label for="finishPassword">Taastamiskood</label>
+        <input id="finishPassword" type="text" placeholder="Sisesta kood">
+        <button id="step16Btn" class="btn" type="button">Taasta süsteem</button>
+      </section>
+
+      <section id="finalScreen" class="final-screen hidden">
+        <h2>Süsteem on päästetud!</h2>
+        <p id="finalPlayer">Tiim/mängija:</p>
+        <p>Koguaeg: <strong id="finalTime">00:00</strong></p>
+        <p class="small">Kõik 16 sammu said edukalt lahendatud.</p>
+      </section>
+    </section>
+  </main>
+
+  <div id="resultFx" class="result-fx hidden" aria-live="assertive">
+    <div class="result-box">
+      <p id="resultFxText">Õige!</p>
+    </div>
+  </div>
+
+  <script src="script.js?v=20260205b"></script>
+</body>
+</html>
